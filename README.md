@@ -8,6 +8,7 @@ Live site → https://artmemry.github.io/KS3-KS4-French-Vocabulary-training/
 Live site → https://artmemry.github.io/KS3-KS4-Spanish-Vocabulary-training/
 
 Licence
+see NOTICE.md in each site's repository
 
 © 2026 artmemry. All rights reserved. Students and teachers may use the pages free of charge for study and classroom teaching; any other use, including copying, republishing or commercial use, needs written permission. See LICENSE.
 
