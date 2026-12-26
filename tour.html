@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tour · six French and Spanish sites</title>
+<style>
+:root{--paper:#FBFAF6;--card:#FFF;--ink:#1A2440;--soft:#4A5570;--accent:#C60B1E;--bleu:#2B4C9B;--line:#CFCBBD;--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);display:flex;flex-direction:column}
+a{color:var(--bleu)}:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}[hidden]{display:none!important}
+header{background:var(--card);border-bottom:3px solid var(--ink);padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center}
+h1{font:700 1.2rem/1.2 var(--serif);margin:0;flex:1}
+button{font:inherit;font-weight:600;padding:.5rem .9rem;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+button.p{background:var(--ink);color:#fff}button:disabled{opacity:.45;cursor:default}
+main{flex:1;display:grid;grid-template-columns:minmax(290px,350px) 1fr;min-height:0}
+.side{padding:1rem 1.1rem;overflow:hidden;min-height:0;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.meta{color:var(--accent);font-weight:600;font-size:.92rem;margin:0}
+h2{font:700 1.35rem/1.25 var(--serif);margin:.1rem 0 .6rem}
+.cap{font-size:1.18rem;line-height:1.45;min-height:7.5em;margin:0}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:.7rem 0}.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.ctl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.3rem 0 .8rem}
+ol.st{list-style:none;margin:.4rem 0 0;padding:0;overflow:auto;flex:1 1 0;min-height:5rem;position:relative;border-top:1px solid var(--line)}
+ol.st button{display:flex;justify-content:space-between;gap:.6rem;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;font-weight:400;padding:.42rem .3rem;font-size:.95rem}
+ol.st button[aria-current]{font-weight:700;color:var(--accent)}ol.st span{color:var(--soft);font-size:.85rem;white-space:nowrap}
+.stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:#fff}.stage iframe{width:100%;height:100%;border:0;display:block}
+.shield{position:absolute;inset:0;cursor:pointer}
+.ptr{position:absolute;left:0;top:0;width:30px;height:34px;pointer-events:none;transition:transform .65s cubic-bezier(.3,.7,.3,1);z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.ring{position:absolute;border:3px solid var(--accent);border-radius:9px;pointer-events:none;z-index:2;opacity:0;transition:opacity .25s}
+.ring.on{opacity:1}.tip{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:.5rem 1rem;z-index:4;font-weight:600;max-width:92%}
+.page{max-width:860px;margin:0 auto;padding:1.6rem 1.4rem;overflow:auto}.page h2{font-size:1.8rem}.big{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.2rem 0}.big button{font-size:1.12rem;padding:.9rem 1.3rem;text-align:left}.big small{display:block;font-weight:400}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:.45rem .7rem .45rem 0;border-bottom:1px solid var(--line)}
+@media(max-width:820px){html,body{height:auto}ol.st{display:none}main{display:block}.side{border:0;border-bottom:1px solid var(--line)}.stage{height:75vh}.cap{min-height:4.5em}}
+</style>
+</head>
+<body>
+<header><h1>Six sites: the tour</h1><a href="index.html">Look around by yourself instead</a></header>
+<div class="page" id="start">
+ <h2>French and Spanish, Years 7 to 13, on real pages</h2>
+ <p>The tour opens the sites our students use and works through them by itself: it types, makes mistakes, reads the feedback and tries again. You can stop it at any moment and try the page yourself.</p>
+ <div class="big"><button class="p" data-v="full" type="button">Play the full tour<small id="tf"></small></button><button data-v="short" type="button">Play the short tour<small id="ts"></small></button></div>
+ <p>Best on a computer, with the sound on. The answers typed during the tour are wiped when it ends, and nothing is sent to anyone.</p>
+ <p id="warn" hidden><b>This page has to be opened from its web address:</b> <a href="https://artmemry.github.io/demo/tour.html">artmemry.github.io/demo/tour.html</a>. From a file on a computer, the browser does not let it work the other pages.</p>
+</div>
+<main id="run" hidden>
+ <div class="side">
+  <p class="meta"></p><h2></h2>
+  <p class="cap" aria-live="polite"></p>
+  <div class="bar"><i></i></div>
+  <div class="ctl"><button class="p" id="pp" type="button">Pause</button><button id="bk" type="button">Back</button><button id="nx" type="button">Next</button><button id="try" type="button">Try it yourself</button><button id="quit" type="button">End the tour</button></div>
+  <ol class="st"></ol>
+ </div>
+ <div class="stage"><div class="shield" title="Pause"></div><div class="ring"></div><svg class="ptr" viewBox="0 0 30 34" aria-hidden="true"><path d="M3 2l22 17-10 1.4 6 10.6-5 2.6-5.8-10.8L3 30z" fill="#1A2440" stroke="#fff" stroke-width="2"/></svg><div class="tip" hidden></div></div>
+</main>
+<div class="page" id="end" hidden>
+ <h2>That was the tour</h2>
+ <table><tr><th>Site</th><th>Who it is for</th></tr>
+ <tr><td><a href="../KS3-KS4-French-Vocabulary-training/">French vocabulary</a></td><td>Years 7 to 11</td></tr>
+ <tr><td><a href="../KS3-KS4-Spanish-Vocabulary-training/">Spanish vocabulary</a></td><td>Years 7 to 11</td></tr>
+ <tr><td><a href="../A-Level-French-Edexcel-Vocab-training/">Le Lexique</a> and <a href="../A-Level-French-BBA/">A-Level French activities</a></td><td>A-Level French</td></tr>
+ <tr><td><a href="../A-Level-Spanish-Edexcel-Vocabulary-training/">El Léxico</a> and <a href="../A-Level-Spanish-BBA/">A-Level Spanish activities</a></td><td>A-Level Spanish</td></tr></table>
+ <p><b>For teachers:</b> every list and every activity has its own link, so homework can point straight to it.</p>
+ <p><b>For platform partners:</b> these are ordinary web pages, with nothing to install and no student account. Not there yet: SCORM, xAPI or LTI, so marks do not pass into an LMS gradebook by themselves. This is where a partner would add most.</p>
+ <div class="big"><button class="p" id="again" type="button">Play again</button></div>
+ <p><a href="index.html">Look around by yourself</a></p>
+</div>
+<script src="tour.js"></script>
+</body></html>
